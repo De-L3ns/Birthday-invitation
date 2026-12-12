@@ -1,0 +1,108 @@
+/* Mobile first: the base layout is for a phone; wider screens expand below. */
+:root {
+  color-scheme: light;
+  --paper: #f7f5ee;
+  --ink: #283f35;
+  --muted: #767e6f;
+  --gold: #b69155;
+  --red: #943d3b;
+  --pinata-size: min(78vw, 42svh);
+  --rope-height: clamp(110px, 22svh, 180px);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 7px; }
+[hidden] { display: none !important; }
+.landing { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 40%, #fffdf8, transparent 65%), var(--paper); }
+.page-footer { position: absolute; z-index: 5; left: 24px; right: 24px; display: flex; align-items: center; justify-content: space-between; bottom: 20px; color: var(--muted); font-size: 10px; letter-spacing: .025em; }
+.page-footer > span:last-child > span { margin-left: 5px; color: var(--gold); }
+.playground { position: relative; min-height: 680px; height: 100svh; }
+.hanger { position: absolute; z-index: 3; left: 50%; top: -12px; width: var(--pinata-size); transform: translateX(-56%); }
+.swing { transform-origin: 56% 0; will-change: transform; }
+.rope { position: relative; left: 56%; width: 3px; height: var(--rope-height); background: repeating-linear-gradient(35deg, #a28150 0 3px, #d6bd89 3px 6px); box-shadow: 1px 0 1px #765e3926; transform-origin: top; }
+.pinata { display: block; position: relative; width: 100%; padding: 0; margin: -3px 0 0; border: 0; background: transparent; cursor: pointer; touch-action: manipulation; transform-origin: 56% 5%; }
+.pinata img { display: block; width: 100%; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 18px 16px #67462012); }
+.pinata:focus-visible { border-radius: 45%; }
+.pinata:disabled { cursor: default; }
+.pinata-origin { position: absolute; left: 51%; top: 54%; width: 1px; height: 1px; pointer-events: none; }
+.is-charging .pinata img { animation: crack-shake .09s linear infinite alternate; }
+.star { position: absolute; color: var(--gold); opacity: .7; pointer-events: none; }
+.star--one { top: 31%; left: 9%; font-size: 17px; transform: rotate(12deg); }
+.star--two { top: 49%; left: 85%; font-size: 27px; }
+.star--three { top: 24%; left: 83%; font-size: 12px; }
+.intro { position: absolute; z-index: 2; top: calc(var(--rope-height) + var(--pinata-size) + 22px); left: 20px; right: 20px; text-align: center; transition: opacity .35s, transform .35s; }
+.eyebrow { margin: 0 0 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .17em; font-size: 10px; font-weight: 600; }
+.intro h2 { margin: 0; font: normal 34px/1.08 Georgia, serif; letter-spacing: -.035em; }
+.intro h2 em { font-weight: normal; }
+.instruction { margin: 17px 0 15px; color: var(--muted); font-size: 13px; }
+.hit-progress { display: flex; justify-content: center; gap: 9px; }
+.hit-progress span { width: 5px; height: 5px; border: 1px solid #b7ad96; border-radius: 50%; transition: background .2s, transform .2s; }
+.hit-progress .is-hit { background: var(--red); border-color: var(--red); transform: scale(1.25); }
+.burst { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.burst-piece { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform, opacity; transform-origin: center; }
+.sprite { z-index: 2; overflow: hidden; filter: drop-shadow(0 5px 5px #47321f18); }
+.sprite img { position: absolute; display: block; max-width: none; pointer-events: none; }
+.flying-angel { z-index: 4; object-fit: contain; filter: drop-shadow(0 10px 12px #77603718); }
+.confetti { border-radius: 1px; }
+.pinata-shard { z-index: 1; background: url("./assets/images/pinata.png") center / contain no-repeat; }
+.celebration { position: absolute; z-index: 6; top: 155px; left: 50%; width: 100%; height: 300px; transform: translateX(-50%); pointer-events: none; }
+.angel { position: absolute; z-index: 2; top: -5px; width: 31%; height: 230px; object-fit: contain; opacity: 0; filter: drop-shadow(0 10px 12px #77603718); }
+.angel--aline { left: 0; transform: rotate(-9deg); }
+.angel--emma { right: 0; transform: rotate(9deg); }
+.parchment { position: absolute; top: 60px; left: 14%; width: 72%; opacity: 0; transform-origin: center; }
+.parchment-sheet { position: relative; padding: 25px 10px 22px; text-align: center; background: linear-gradient(90deg, #ddc18d, #f2e2bd 6%, #f8ebce 48%, #efdbaf 94%, #ddc18d); box-shadow: 0 10px 25px #73502912, inset 0 1px #fff8e0; }
+.parchment-sheet::before, .parchment-sheet::after { content: ""; position: absolute; z-index: 2; top: -8px; bottom: -8px; width: 14px; border: 1px solid #ba965b50; border-radius: 45% / 8px; background: linear-gradient(90deg, #c9a76e, #f5e4bd 35%, #e4c995 74%, #b99861); box-shadow: 2px 3px 4px #76532618; }
+.parchment-sheet::before { left: -6px; }
+.parchment-sheet::after { right: -6px; }
+.parchment p { margin: 0 0 12px; font-size: 8px; text-transform: uppercase; letter-spacing: .08em; color: #806b48; }
+.parchment h1 { margin: 0; font: normal clamp(25px, 7.5vw, 40px)/1.12 Georgia, serif; letter-spacing: -.045em; }
+.parchment h1 > span { display: block; margin-bottom: 5px; font-size: .58em; letter-spacing: .01em; }
+.parchment h1 i { font-size: .8em; color: var(--red); font-weight: normal; }
+.parchment-star { display: block; margin-top: 15px; color: #aa8345; font-size: 15px; }
+.revealed-note { position: absolute; top: 65%; left: 20px; right: 20px; text-align: center; }
+.revealed-note > span { color: var(--gold); font-size: 22px; }
+.revealed-note p { margin: 16px 0 23px; font: italic 27px Georgia, serif; }
+.replay { min-height: 44px; padding: 10px 5px; border: 0; border-bottom: 1px solid #b6baad; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; }
+.replay:hover { color: var(--red); border-color: var(--red); }
+.is-opening .intro, .is-open .intro { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.no-script { position: absolute; z-index: 10; bottom: 60px; left: 20px; right: 20px; text-align: center; background: var(--paper); padding: 20px; }
+@keyframes crack-shake { from { transform: translateX(-3px) rotate(-1deg); } to { transform: translateX(3px) rotate(1deg); } }
+@media (min-width: 600px) {
+  :root { --pinata-size: clamp(280px, 46svh, 460px); --rope-height: clamp(85px, 14svh, 150px); }
+  .playground { min-height: 730px; }
+  .page-footer { left: 4.5%; right: 4.5%; }
+  .page-footer { font-size: 12px; bottom: 23px; }
+  .intro { top: calc(var(--rope-height) + var(--pinata-size) + 32px); }
+  .intro h2 { font-size: clamp(34px, 4.4svh, 44px); }
+  .eyebrow { font-size: 11px; }
+  .instruction { font-size: 14px; }
+  .star--one { left: calc(50% - 285px); font-size: 24px; }
+  .star--two { left: calc(50% + 250px); font-size: 42px; }
+  .star--three { left: calc(50% + 210px); }
+  .celebration { top: clamp(130px, 19svh, 190px); width: min(940px, 94vw); height: 350px; }
+  .angel { top: -3px; width: 26%; height: 330px; }
+  .angel--aline { left: 5%; }
+  .angel--emma { right: 5%; }
+  .parchment { top: 68px; left: 18%; width: 64%; }
+  .parchment-sheet { padding: 30px 16px 27px; }
+  .parchment-sheet::before, .parchment-sheet::after { width: 19px; }
+  .parchment-sheet::before { left: -9px; }
+  .parchment-sheet::after { right: -9px; }
+  .parchment p { font-size: 10px; letter-spacing: .15em; }
+  .parchment h1 { font-size: clamp(34px, 4.4vw, 54px); }
+  .parchment h1 > span { font-size: .52em; }
+  .revealed-note p { font-size: 30px; }
+}
+@media (min-width: 600px) and (max-height: 780px) {
+  :root { --pinata-size: 40svh; --rope-height: 12svh; }
+  .playground { min-height: 620px; }
+  .intro h2 { font-size: 32px; }
+}
+/* No automatic sway when reduced motion is requested. Clicks still trigger the requested reveal. */
+@media (prefers-reduced-motion: reduce) { .is-charging .pinata img { animation: none; } }

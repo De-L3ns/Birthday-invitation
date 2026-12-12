@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Een beetje kerst, een groot feest. Open de piñata voor Aline en Emma.">
+    <meta name="theme-color" content="#f7f5ee">
+    <title>Verjaardagsfeest Aline &amp; Emma</title>
+    <link rel="stylesheet" href="./styles.css?v=3">
+    <script src="./script.js?v=3" defer></script>
+  </head>
+  <body>
+    <main class="landing" id="landing">
+      <section class="playground" aria-label="Open de verjaardagsuitnodiging">
+        <span class="star star--one" aria-hidden="true">✦</span>
+        <span class="star star--two" aria-hidden="true">✧</span>
+        <span class="star star--three" aria-hidden="true">✦</span>
+        <div class="hanger" id="hanger">
+          <div class="swing" id="swing">
+            <div class="rope" aria-hidden="true"></div>
+            <button class="pinata" id="pinata" type="button" aria-label="Geef de piñata een tik. Nog 5 tikjes tot het feest.">
+              <img id="pinata-image" src="./assets/images/pinata.png" alt="Een kerstpiñata in de vorm van een eenhoorn" draggable="false" fetchpriority="high">
+              <span class="pinata-origin" id="pinata-origin" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <div class="celebration" id="celebration" aria-hidden="true">
+          <img class="angel angel--aline" src="./assets/images/engel-aline-cutout.png" alt="" draggable="false">
+          <img class="angel angel--emma" src="./assets/images/engel-emma-cutout.png" alt="" draggable="false">
+          <div class="parchment" id="parchment">
+            <div class="parchment-sheet">
+              <p>Jullie zijn uitgenodigd voor het</p>
+              <h1><span>Verjaardagsfeest</span>Aline <i>&amp;</i> Emma</h1>
+              <span class="parchment-star" aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </div>
+        <div class="intro" id="intro">
+          <p class="eyebrow">Er hangt iets in de lucht…</p>
+          <h2>Een klein tikje.<br><em>Een groot feest.</em></h2>
+          <p class="instruction" id="instruction">Tik op de piñata en ontdek de verrassing.</p>
+          <div class="hit-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="revealed-note" id="revealed-note" hidden>
+          <span aria-hidden="true">✦</span>
+          <p>Het feest kan beginnen.</p>
+          <button class="replay" id="replay" type="button">Nog een keertje?</button>
+        </div>
+      </section>
+      <footer class="page-footer"><span>Aline &amp; Emma</span><span>Met een vleugje kerstmagie <span aria-hidden="true">✧</span></span></footer>
+      <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+      <noscript><p class="no-script">Verjaardagsfeest Aline &amp; Emma. Zet JavaScript aan om de piñata te openen.</p></noscript>
+    </main>
+  </body>
+</html>
