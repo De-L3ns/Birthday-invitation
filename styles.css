@@ -36,13 +36,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
 .star--two { top: 49%; left: 85%; font-size: 27px; }
 .star--three { top: 24%; left: 83%; font-size: 12px; }
 .intro { position: absolute; z-index: 2; top: calc(var(--rope-height) + var(--pinata-size) + 22px); left: 20px; right: 20px; text-align: center; transition: opacity .35s, transform .35s; }
-.eyebrow { margin: 0 0 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .17em; font-size: 10px; font-weight: 600; }
 .intro h2 { margin: 0; font: normal 34px/1.08 Georgia, serif; letter-spacing: -.035em; }
-.intro h2 em { font-weight: normal; }
-.instruction { margin: 17px 0 15px; color: var(--muted); font-size: 13px; }
-.hit-progress { display: flex; justify-content: center; gap: 9px; }
-.hit-progress span { width: 5px; height: 5px; border: 1px solid #b7ad96; border-radius: 50%; transition: background .2s, transform .2s; }
-.hit-progress .is-hit { background: var(--red); border-color: var(--red); transform: scale(1.25); }
+.hit-progress { display: block; appearance: none; -webkit-appearance: none; width: min(190px, 60vw); height: 6px; margin: 24px auto 0; border: 0; border-radius: 999px; overflow: hidden; background: #e6dfd0; color: var(--red); }
+.hit-progress::-webkit-progress-bar { background: #e6dfd0; border-radius: 999px; }
+.hit-progress::-webkit-progress-value { background: var(--red); border-radius: 999px; transition: width .25s ease-out; }
+.hit-progress::-moz-progress-bar { background: var(--red); border-radius: 999px; }
 .burst { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
 .burst-piece { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform, opacity; transform-origin: center; }
 .sprite { z-index: 2; overflow: hidden; filter: drop-shadow(0 5px 5px #47321f18); }
@@ -80,8 +78,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
   .page-footer { font-size: 12px; bottom: 23px; }
   .intro { top: calc(var(--rope-height) + var(--pinata-size) + 32px); }
   .intro h2 { font-size: clamp(34px, 4.4svh, 44px); }
-  .eyebrow { font-size: 11px; }
-  .instruction { font-size: 14px; }
   .star--one { left: calc(50% - 285px); font-size: 24px; }
   .star--two { left: calc(50% + 250px); font-size: 42px; }
   .star--three { left: calc(50% + 210px); }

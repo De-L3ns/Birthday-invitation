@@ -14,8 +14,7 @@
   const celebration = document.querySelector("#celebration");
   const angels = [...document.querySelectorAll(".angel")];
   const parchment = document.querySelector("#parchment");
-  const instruction = document.querySelector("#instruction");
-  const progress = [...document.querySelectorAll(".hit-progress span")];
+  const progress = document.querySelector("#hit-progress");
   const status = document.querySelector("#live-status");
   const note = document.querySelector("#revealed-note");
   const replay = document.querySelector("#replay");
@@ -266,7 +265,7 @@
   pinata.addEventListener("click", event => {
     if (phase !== "closed") return;
     hits += 1;
-    progress[hits - 1].classList.add("is-hit");
+    progress.value = hits;
     const rect = pinataImage.getBoundingClientRect();
     const side = event.detail && Math.abs(event.clientX - rect.left - rect.width / 2) > 15
       ? (event.clientX > rect.left + rect.width / 2 ? -1 : 1)
@@ -281,14 +280,12 @@
       returnFocus = document.activeElement === pinata;
       pinata.disabled = true;
       landing.classList.add("is-charging");
-      instruction.textContent = "Daar komt het feest!";
       const version = cycle;
       const anticipation = new Promise(resolve => later(resolve, 420));
       void Promise.all([assetsReady, anticipation]).then(() => {
         if (cycle === version && phase === "charging") beginBurst();
       });
     } else {
-      instruction.textContent = ["", "Ja, zo! Er zit iets in…", "Nog een tikje. Bijna feest!", "Er begint iets te rammelen…", "Nog één tikje!"][hits];
       pinata.setAttribute("aria-label", `Geef de piñata een tik. Nog ${remaining} ${remaining === 1 ? "tikje" : "tikjes"} tot het feest.`);
       status.textContent = `Nog ${remaining} ${remaining === 1 ? "tikje" : "tikjes"}.`;
     }
@@ -319,8 +316,7 @@
     note.hidden = true;
     note.style.opacity = "";
     note.style.transform = "";
-    progress.forEach(dot => dot.classList.remove("is-hit"));
-    instruction.textContent = "Tik op de piñata en ontdek de verrassing.";
+    progress.value = 0;
     status.textContent = "De piñata hangt weer klaar. Nog 5 tikjes.";
     pinata.focus({ preventScroll: true });
     scheduleFrame();
