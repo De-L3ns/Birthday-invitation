@@ -18,7 +18,16 @@
   const status = document.querySelector("#live-status");
   const note = document.querySelector("#revealed-note");
   const replay = document.querySelector("#replay");
+  const conveyor = document.querySelector("#conveyor");
+  const conveyorItems = document.querySelector("#conveyor-items");
+  const conveyorToggle = document.querySelector("#conveyor-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const SNACK_CROPS = [
+    [52, 29, 231, 278], [317, 60, 304, 223], [679, 27, 264, 278], [937, 74, 300, 201],
+    [15, 344, 279, 268], [327, 357, 288, 228], [639, 346, 288, 268], [946, 346, 298, 257],
+    [30, 636, 255, 302], [338, 672, 264, 249], [662, 633, 227, 310], [956, 659, 275, 262],
+    [8, 979, 295, 250], [325, 977, 280, 250], [626, 937, 307, 288], [945, 990, 299, 218],
+  ];
   const actors = new Set();
   const timers = new Set();
   const images = new Map();
@@ -30,6 +39,7 @@
   let frameId = 0;
   let cycle = 0;
   let returnFocus = false;
+  let conveyorPaused = reducedMotion.matches;
 
   // Decode everything that must emerge before starting the reveal.
   const assetsReady = Promise.all([
@@ -40,6 +50,12 @@
     images.set(file, image);
     try { await image.decode(); } catch { /* The remaining assets and invitation still work. */ }
   }));
+  void assetsReady.then(buildConveyor);
+  updateConveyor();
+  conveyorToggle.addEventListener("click", () => {
+    conveyorPaused = !conveyorPaused;
+    updateConveyor();
+  });
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -91,12 +107,12 @@
     timers.add(timer);
   }
 
-  function particle(className, width, height, tag = "span") {
+  function particle(className, width, height, tag = "span", parent = burst) {
     const element = document.createElement(tag);
     element.className = `burst-piece ${className}`;
     element.style.width = `${width}px`;
     element.style.height = `${height}px`;
-    burst.append(element);
+    parent.append(element);
     return { element, width, height };
   }
 
@@ -104,11 +120,11 @@
     item.element.style.transform = `translate3d(${point.x - item.width / 2}px, ${point.y - item.height / 2}px, 0) rotate(${rotation}deg) scale(${scale})`;
   }
 
-  function sprite(file, crop, height) {
+  function sprite(file, crop, height, parent = burst) {
     const [x, y, cropWidth, cropHeight] = crop;
     const sheet = images.get(file);
     const width = height * cropWidth / cropHeight;
-    const item = particle("sprite", width, height);
+    const item = particle("sprite", width, height, "span", parent);
     const image = document.createElement("img");
     image.src = sheet.src;
     image.alt = "";
@@ -125,15 +141,44 @@
     return item;
   }
 
+  function updateConveyor() {
+    conveyor.classList.toggle("is-paused", conveyorPaused);
+    conveyorToggle.setAttribute("aria-pressed", String(conveyorPaused));
+    conveyorToggle.textContent = conveyorPaused ? "Band laten lopen" : "Band pauzeren";
+  }
+
+  function buildConveyor() {
+    const menu = [
+      ["snacks.png", SNACK_CROPS[12], 64],
+      ["flesjes.png", [538, 418, 185, 418], 91],
+      ["snacks.png", SNACK_CROPS[4], 68],
+      ["flesjes.png", [145, 0, 185, 418], 91],
+      ["snacks.png", SNACK_CROPS[14], 65],
+      ["snacks.png", SNACK_CROPS[3], 51],
+      ["flesjes.png", [930, 836, 185, 418], 98],
+      ["snacks.png", SNACK_CROPS[13], 65],
+      ["snacks.png", SNACK_CROPS[7], 68],
+      ["flesjes.png", [930, 418, 185, 418], 91],
+      ["snacks.png", SNACK_CROPS[15], 56],
+      ["snacks.png", SNACK_CROPS[2], 78],
+    ];
+    // Two identical groups make the transition at -50% seamless.
+    for (let copy = 0; copy < 2; copy++) {
+      const group = document.createElement("div");
+      group.className = "conveyor-group";
+      for (const [file, crop, height] of menu) {
+        const slot = document.createElement("span");
+        slot.className = "conveyor-item";
+        sprite(file, crop, height, slot);
+        group.append(slot);
+      }
+      conveyorItems.append(group);
+    }
+  }
+
   function releaseTreats(origin, bounds) {
     const treats = [];
-    const snackCrops = [
-      [52, 29, 231, 278], [317, 60, 304, 223], [679, 27, 264, 278], [937, 74, 300, 201],
-      [15, 344, 279, 268], [327, 357, 288, 228], [639, 346, 288, 268], [946, 346, 298, 257],
-      [30, 636, 255, 302], [338, 672, 264, 249], [662, 633, 227, 310], [956, 659, 275, 262],
-      [8, 979, 295, 250], [325, 977, 280, 250], [626, 937, 307, 288], [945, 990, 299, 218],
-    ];
-    for (const crop of snackCrops) treats.push({ file: "snacks.png", crop });
+    for (const crop of SNACK_CROPS) treats.push({ file: "snacks.png", crop });
     // Bottles occupy only the narrow middle of their cells. Tight crops make
     // individual bottles readable instead of animating mostly transparent space.
     for (let row = 0; row < 3; row++) {
@@ -242,7 +287,7 @@
         note.style.opacity = String(p);
         note.style.transform = `translateY(${(1 - easeOut(p)) * 12}px)`;
       });
-      status.textContent = "De piñata is open! Verjaardagsfeest Aline & Emma.";
+      status.textContent = "De piñata is open! Welkom om 18:30 bij Emma thuis. De uitnodiging staat onder de banner.";
       if (returnFocus) replay.focus({ preventScroll: true });
     });
   }
@@ -319,6 +364,7 @@
     progress.value = 0;
     status.textContent = "De piñata hangt weer klaar. Nog 5 tikjes.";
     pinata.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
     scheduleFrame();
   });
 
