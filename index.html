@@ -6,8 +6,8 @@
     <meta name="description" content="Een beetje kerst, een groot feest. Open de piñata voor Aline en Emma.">
     <meta name="theme-color" content="#f7f5ee">
     <title>Verjaardagsfeest Aline &amp; Emma</title>
-    <link rel="stylesheet" href="./styles.css?v=5">
-    <script src="./script.js?v=5" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=6">
+    <script src="./script.js?v=6" defer></script>
   </head>
   <body>
     <main class="landing" id="landing">
@@ -43,7 +43,7 @@
         <section class="invitation" id="revealed-note" aria-labelledby="invitation-title" hidden>
           <div class="invitation-welcome">
             <span class="invitation-star" aria-hidden="true">✦</span>
-            <h2 id="invitation-title">Welkom om <time datetime="18:30">18:30</time></h2>
+            <h2 id="invitation-title" tabindex="-1">Welkom om <time datetime="18:30">18:30</time></h2>
             <p>bij Emma thuis</p>
           </div>
           <div class="dresscode">
@@ -64,10 +64,8 @@
             </div>
             <button class="conveyor-toggle" id="conveyor-toggle" type="button" aria-controls="conveyor" aria-pressed="false">Band pauzeren</button>
           </div>
-          <button class="replay" id="replay" type="button">Nog een keertje?</button>
         </section>
       </section>
-      <footer class="page-footer"><span>Aline &amp; Emma</span><span>Met een vleugje kerstmagie <span aria-hidden="true">✧</span></span></footer>
       <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
       <noscript><p class="no-script">Verjaardagsfeest Aline &amp; Emma. Zet JavaScript aan om de piñata te openen.</p></noscript>
     </main>

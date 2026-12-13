@@ -17,7 +17,7 @@
   const progress = document.querySelector("#hit-progress");
   const status = document.querySelector("#live-status");
   const note = document.querySelector("#revealed-note");
-  const replay = document.querySelector("#replay");
+  const invitationTitle = document.querySelector("#invitation-title");
   const conveyor = document.querySelector("#conveyor");
   const conveyorItems = document.querySelector("#conveyor-items");
   const conveyorToggle = document.querySelector("#conveyor-toggle");
@@ -29,7 +29,6 @@
     [8, 979, 295, 250], [325, 977, 280, 250], [626, 937, 307, 288], [945, 990, 299, 218],
   ];
   const actors = new Set();
-  const timers = new Set();
   const images = new Map();
   let phase = "closed";
   let hits = 0;
@@ -37,7 +36,6 @@
   let velocity = 0;
   let lastFrame = 0;
   let frameId = 0;
-  let cycle = 0;
   let returnFocus = false;
   let conveyorPaused = reducedMotion.matches;
 
@@ -100,11 +98,6 @@
   function fly(duration, draw, finish, delay = 0) {
     actors.add({ start: performance.now() + delay, duration, draw, finish });
     scheduleFrame();
-  }
-
-  function later(callback, delay) {
-    const timer = setTimeout(() => { timers.delete(timer); callback(); }, delay);
-    timers.add(timer);
   }
 
   function particle(className, width, height, tag = "span", parent = burst) {
@@ -255,7 +248,7 @@
       item.element.alt = "";
       const direction = i === 0 ? -1 : 1;
       const outerX = i === 0 ? Math.max(bounds.width * .1, target.x - 45) : Math.min(bounds.width * .9, target.x + 45);
-      const apex = { x: outerX, y: Math.max(95, Math.min(origin.y, target.y) - 130) };
+      const apex = { x: outerX, y: Math.max(item.height / 2 + 16, Math.min(origin.y, target.y) - 130) };
       fly(2500 + i * 150, p => {
         let point;
         if (p < .58) {
@@ -288,7 +281,7 @@
         note.style.transform = `translateY(${(1 - easeOut(p)) * 12}px)`;
       });
       status.textContent = "De piñata is open! Welkom om 18:30 bij Emma thuis. De uitnodiging staat onder de banner.";
-      if (returnFocus) replay.focus({ preventScroll: true });
+      if (returnFocus) invitationTitle.focus({ preventScroll: true });
     });
   }
 
@@ -325,47 +318,14 @@
       returnFocus = document.activeElement === pinata;
       pinata.disabled = true;
       landing.classList.add("is-charging");
-      const version = cycle;
-      const anticipation = new Promise(resolve => later(resolve, 420));
+      const anticipation = new Promise(resolve => setTimeout(resolve, 420));
       void Promise.all([assetsReady, anticipation]).then(() => {
-        if (cycle === version && phase === "charging") beginBurst();
+        if (phase === "charging") beginBurst();
       });
     } else {
       pinata.setAttribute("aria-label", `Geef de piñata een tik. Nog ${remaining} ${remaining === 1 ? "tikje" : "tikjes"} tot het feest.`);
       status.textContent = `Nog ${remaining} ${remaining === 1 ? "tikje" : "tikjes"}.`;
     }
-  });
-
-  replay.addEventListener("click", () => {
-    cycle += 1;
-    for (const timer of timers) clearTimeout(timer);
-    timers.clear();
-    actors.clear();
-    burst.replaceChildren();
-    phase = "closed";
-    hits = 0;
-    angle = 0;
-    velocity = 0;
-    lastFrame = 0;
-    landing.classList.remove("is-charging", "is-opening", "is-open");
-    pinata.disabled = false;
-    pinata.style.visibility = "";
-    pinata.setAttribute("aria-label", "Geef de piñata een tik. Nog 5 tikjes tot het feest.");
-    hanger.style.visibility = "";
-    rope.style.opacity = "";
-    swing.style.transform = "rotate(0deg)";
-    angels.forEach(angel => { angel.style.opacity = ""; });
-    parchment.style.opacity = "";
-    parchment.style.transform = "";
-    celebration.setAttribute("aria-hidden", "true");
-    note.hidden = true;
-    note.style.opacity = "";
-    note.style.transform = "";
-    progress.value = 0;
-    status.textContent = "De piñata hangt weer klaar. Nog 5 tikjes.";
-    pinata.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-    scheduleFrame();
   });
 
   scheduleFrame();
