@@ -6,8 +6,8 @@
     <meta name="description" content="Een beetje kerst, een groot feest. Open de piñata voor Aline en Emma.">
     <meta name="theme-color" content="#f7f5ee">
     <title>Verjaardagsfeest Aline &amp; Emma</title>
-    <link rel="stylesheet" href="./styles.css?v=6">
-    <script src="./script.js?v=6" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=8">
+    <script src="./script.js?v=8" defer></script>
   </head>
   <body>
     <main class="landing" id="landing">
@@ -30,9 +30,7 @@
           <img class="angel angel--emma" src="./assets/images/engel-emma-cutout.png" alt="" draggable="false">
           <div class="parchment" id="parchment">
             <div class="parchment-sheet">
-              <p>Jullie zijn uitgenodigd voor het</p>
-              <h1><span>Verjaardagsfeest</span>Aline <i>&amp;</i> Emma</h1>
-              <span class="parchment-star" aria-hidden="true">✦</span>
+              <h1>Verjaardagsfeest <span>van Aline en Emma</span></h1>
             </div>
           </div>
         </div>
@@ -48,7 +46,24 @@
           </div>
           <div class="dresscode">
             <h3>Dresscode</h3>
-            <p>Pyjama, jogging,<br>geitenwollen sokken</p>
+            <ul class="dress-options">
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 5-7 5 4 6 3-2v13h12V14l3 2 4-6-7-5-6 5-6-5Z"/><path d="m10 5 6 5-4 5-2-3m12-7-6 5 4 5 2-3M16 10v17"/><path d="M18.5 18h1m-1 5h1"/></svg>
+                <span>Pyjama</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16l2 23h-8l-2-13-2 13H6L8 5Z"/><path d="M8 9h16M16 6v5m0-2-3 3m3-3 3 3M7 24h7m4 0h7"/></svg>
+                <span>Jogging</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4h11v13l5 4a4 4 0 0 1-1 7 6 6 0 0 1-6-1l-9-7V4Z"/><path d="M11 9h11m0 8-5 5m5 1 4-3M14 4v5m4-5v5"/></svg>
+                <span>Geitenwollen sokken</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 5-7 5 4 7 3-2v12h12V15l3 2 4-7-7-5c0 5-12 5-12 0Z"/><path d="M10 23h12m-5-11-4 6h6l-4-6m1 6v3"/></svg>
+                <span>Kersttrui</span>
+              </li>
+            </ul>
           </div>
           <div class="food-invitation">
             <p class="invitation-label">Eten</p>
@@ -62,8 +77,40 @@
               <span class="conveyor-leg conveyor-leg--left"></span>
               <span class="conveyor-leg conveyor-leg--right"></span>
             </div>
-            <button class="conveyor-toggle" id="conveyor-toggle" type="button" aria-controls="conveyor" aria-pressed="false">Band pauzeren</button>
           </div>
+          <section class="activities" aria-labelledby="activities-title">
+            <p class="invitation-label">Activiteiten</p>
+            <h3 id="activities-title">Sip en <em>knutsel</em></h3>
+            <p class="activities-description">We maken zelf magneetjes!</p>
+            <div class="video-carousel" role="region" aria-roledescription="carousel" aria-label="Knutselinspiratie op TikTok">
+              <span class="carousel-ornament" aria-hidden="true">✦</span>
+              <div class="carousel-track" id="carousel-track" tabindex="0" aria-label="TikTok-video’s. Gebruik Vorige en Volgende om te bladeren.">
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Video 1 van 3">
+                  <div class="video-frame">
+                    <iframe data-src="https://www.tiktok.com/player/v1/7708478406983224607?autoplay=0&amp;controls=1&amp;description=1&amp;rel=0" title="TikTok-video van @eiley.cyrus" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                  <figcaption><span>@eiley.cyrus</span><a href="https://vm.tiktok.com/ZGd4be85F/" target="_blank" rel="noopener noreferrer">Bekijk op TikTok</a></figcaption>
+                </figure>
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Video 2 van 3" aria-hidden="true" inert>
+                  <div class="video-frame">
+                    <iframe data-src="https://www.tiktok.com/player/v1/7709654351479950623?autoplay=0&amp;controls=1&amp;description=1&amp;rel=0" title="TikTok-video van @the.simplicity.edit" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                  <figcaption><span>@the.simplicity.edit</span><a href="https://vm.tiktok.com/ZGd4b24d6/" target="_blank" rel="noopener noreferrer">Bekijk op TikTok</a></figcaption>
+                </figure>
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Video 3 van 3" aria-hidden="true" inert>
+                  <div class="video-frame">
+                    <iframe data-src="https://www.tiktok.com/player/v1/7456088702712892694?autoplay=0&amp;controls=1&amp;description=1&amp;rel=0" title="TikTok-video van @lievemerlijn" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                  <figcaption><span>@lievemerlijn</span><a href="https://vm.tiktok.com/ZGd4qvNP4/" target="_blank" rel="noopener noreferrer">Bekijk op TikTok</a></figcaption>
+                </figure>
+              </div>
+              <div class="carousel-controls">
+                <button id="carousel-prev" type="button" aria-controls="carousel-track" disabled>Vorige</button>
+                <p id="carousel-status" role="status" aria-live="polite" aria-atomic="true">Video 1 van 3</p>
+                <button id="carousel-next" type="button" aria-controls="carousel-track">Volgende</button>
+              </div>
+            </div>
+          </section>
         </section>
       </section>
       <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>

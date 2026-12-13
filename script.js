@@ -18,9 +18,7 @@
   const status = document.querySelector("#live-status");
   const note = document.querySelector("#revealed-note");
   const invitationTitle = document.querySelector("#invitation-title");
-  const conveyor = document.querySelector("#conveyor");
   const conveyorItems = document.querySelector("#conveyor-items");
-  const conveyorToggle = document.querySelector("#conveyor-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const SNACK_CROPS = [
     [52, 29, 231, 278], [317, 60, 304, 223], [679, 27, 264, 278], [937, 74, 300, 201],
@@ -37,7 +35,6 @@
   let lastFrame = 0;
   let frameId = 0;
   let returnFocus = false;
-  let conveyorPaused = reducedMotion.matches;
 
   // Decode everything that must emerge before starting the reveal.
   const assetsReady = Promise.all([
@@ -49,11 +46,6 @@
     try { await image.decode(); } catch { /* The remaining assets and invitation still work. */ }
   }));
   void assetsReady.then(buildConveyor);
-  updateConveyor();
-  conveyorToggle.addEventListener("click", () => {
-    conveyorPaused = !conveyorPaused;
-    updateConveyor();
-  });
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -132,12 +124,6 @@
     });
     item.element.append(image);
     return item;
-  }
-
-  function updateConveyor() {
-    conveyor.classList.toggle("is-paused", conveyorPaused);
-    conveyorToggle.setAttribute("aria-pressed", String(conveyorPaused));
-    conveyorToggle.textContent = conveyorPaused ? "Band laten lopen" : "Band pauzeren";
   }
 
   function buildConveyor() {
@@ -329,4 +315,96 @@
   });
 
   scheduleFrame();
+})();
+
+(() => {
+  "use strict";
+
+  const carousel = document.querySelector(".video-carousel");
+  const track = document.querySelector("#carousel-track");
+  const slides = [...document.querySelectorAll(".carousel-slide")];
+  const players = slides.map(slide => slide.querySelector("iframe"));
+  const previous = document.querySelector("#carousel-prev");
+  const next = document.querySelector("#carousel-next");
+  const status = document.querySelector("#carousel-status");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let active = 0;
+  let entered = false;
+  let scrollTimer;
+
+  function loadPlayer(index) {
+    const player = players[index];
+    if (player.dataset.loaded) return;
+    player.dataset.loaded = "true";
+    player.src = player.dataset.src;
+  }
+
+  function pausePlayer(index) {
+    const player = players[index];
+    if (player.dataset.loaded) {
+      player.contentWindow?.postMessage({ type: "pause", "x-tiktok-player": true }, "https://www.tiktok.com");
+    }
+  }
+
+  function setActive(index) {
+    if (index !== active) pausePlayer(active);
+    active = index;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== active;
+      slide.setAttribute("aria-hidden", String(i !== active));
+    });
+    previous.disabled = active === 0;
+    next.disabled = active === slides.length - 1;
+    status.textContent = `Video ${active + 1} van ${slides.length}`;
+    if (entered) loadPlayer(active);
+  }
+
+  function showSlide(index) {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    entered = true;
+    setActive(target);
+    track.scrollTo({
+      left: slides[target].offsetLeft - slides[0].offsetLeft,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
+
+  previous.addEventListener("click", () => showSlide(active - 1));
+  next.addEventListener("click", () => showSlide(active + 1));
+  track.addEventListener("keydown", event => {
+    if (event.target !== track) return;
+    const targets = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: slides.length - 1 };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    showSlide(targets[event.key]);
+  });
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      let nearest = 0;
+      slides.forEach((slide, index) => {
+        const distance = Math.abs(slide.offsetLeft - slides[0].offsetLeft - track.scrollLeft);
+        const nearestDistance = Math.abs(slides[nearest].offsetLeft - slides[0].offsetLeft - track.scrollLeft);
+        if (distance < nearestDistance) nearest = index;
+      });
+      setActive(nearest);
+    }, 120);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pausePlayer(active);
+  });
+
+  setActive(0);
+  if ("IntersectionObserver" in window) {
+    const observer = new window.IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      entered = true;
+      loadPlayer(active);
+      observer.disconnect();
+    }, { rootMargin: "150px 0px" });
+    observer.observe(carousel);
+  } else {
+    entered = true;
+    loadPlayer(active);
+  }
 })();
