@@ -341,23 +341,22 @@
     portraits.className = "loading-angels";
     portraits.setAttribute("aria-hidden", "true");
     for (const name of ["aline", "emma"]) {
-      const image = document.createElement("img");
-      image.src = `./assets/images/engel-${name}-cutout.png`;
-      image.alt = "";
-      image.draggable = false;
-      portraits.append(image);
+      const portrait = document.createElement("span");
+      portrait.className = "loading-angel";
+      for (const layer of ["angel-outline", "angel-fill"]) {
+        const image = document.createElement("img");
+        image.className = layer;
+        image.src = `./assets/images/engel-${name}-cutout.png`;
+        image.alt = "";
+        image.draggable = false;
+        portrait.append(image);
+      }
+      portraits.append(portrait);
     }
-    const title = document.createElement("p");
-    title.className = "video-loading-title";
-    title.textContent = "Even wat kerstmagie…";
     const message = document.createElement("p");
     message.className = "video-loading-message";
     message.setAttribute("role", "status");
     message.textContent = "TikTok-video wordt geladen…";
-    const dots = document.createElement("div");
-    dots.className = "loading-dots";
-    dots.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 3; i++) dots.append(document.createElement("span"));
     const retry = document.createElement("button");
     retry.className = "video-retry";
     retry.type = "button";
@@ -368,13 +367,18 @@
       player.removeAttribute("src");
       loadPlayer(index);
     });
-    panel.append(portraits, title, message, dots, retry);
+    panel.append(portraits, message, retry);
     player.parentElement.append(panel);
     player.setAttribute("aria-busy", "true");
+    player.addEventListener("load", () => {
+      if (player.dataset.loaded && player.getAttribute("src") && ["loading", "slow"].includes(player.dataset.state)) {
+        setPlayerState(index, "available");
+      }
+    });
     player.addEventListener("error", () => {
       if (player.dataset.loaded) setPlayerState(index, "error");
     });
-    return { panel, title, message, retry };
+    return { panel, message, retry };
   }
 
   function setPlayerState(index, state) {
@@ -383,11 +387,12 @@
     const failed = state === "error" || state === "slow";
     player.dataset.state = state;
     player.setAttribute("aria-busy", String(state === "loading"));
-    loader.panel.hidden = state === "ready";
+    loader.panel.hidden = state === "ready" || state === "available";
     loader.panel.classList.toggle("is-error", failed);
     loader.retry.hidden = !failed;
-    loader.title.textContent = failed ? (state === "slow" ? "Het laden duurt wat langer" : "Deze video laadt niet") : "Even wat kerstmagie…";
-    loader.message.textContent = failed ? "Probeer opnieuw of bekijk de video op TikTok." : "TikTok-video wordt geladen…";
+    loader.message.textContent = failed
+      ? `${state === "slow" ? "Het laden duurt langer." : "Deze video laadt niet."} Probeer opnieuw of bekijk de video op TikTok.`
+      : "TikTok-video wordt geladen…";
     if (state !== "loading") {
       clearTimeout(loadTimers.get(index));
       loadTimers.delete(index);
@@ -404,11 +409,14 @@
     loadTimers.set(index, setTimeout(() => setPlayerState(index, "slow"), 18000));
   }
 
-  // An iframe load event only confirms that its document loaded. Keep the loader
-  // until this specific TikTok player reports readiness, or offer a retry.
+  // Reveal the iframe when its document is available, even if TikTok never sends
+  // onPlayerReady. Our loading overlay must not block TikTok's own play/login UI.
   window.addEventListener("message", event => {
     if (event.origin !== "https://www.tiktok.com" || !event.source) return;
-    const data = event.data;
+    let data = event.data;
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch { return; }
+    }
     if (!data || typeof data !== "object" || data["x-tiktok-player"] !== true) return;
     const index = players.findIndex(player => player.contentWindow === event.source);
     if (index < 0 || !players[index].dataset.loaded) return;
@@ -416,6 +424,7 @@
       setPlayerState(index, "ready");
       if (index !== active) pausePlayer(index);
     } else if (data.type === "onPlayerError" || data.type === "onError") {
+      if (data.value?.errorCode === 3002 || data.value === 3002) return;
       setPlayerState(index, "error");
     }
   });
